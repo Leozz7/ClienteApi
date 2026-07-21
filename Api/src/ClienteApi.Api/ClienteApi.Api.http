@@ -1,0 +1,6 @@
+@ClienteApi.Api_HostAddress = http://localhost:5207
+
+GET {{ClienteApi.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

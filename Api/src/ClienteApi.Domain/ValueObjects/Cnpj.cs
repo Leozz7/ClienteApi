@@ -27,9 +27,11 @@ public class Cnpj : ValueObject
 
     public static bool ValidarCnpj(string cnpj)
     {
-        if (cnpj.Length != 14)
+        // O cnpj deve ter 14 dígitos
+        if (string.IsNullOrWhiteSpace(cnpj) || cnpj.Length != 14)
             return false;
 
+        // Verifica se todos os dígitos são iguais
         if (cnpj.All(c => c == cnpj[0]))
             return false;
 
@@ -58,6 +60,8 @@ public class Cnpj : ValueObject
         return cnpj[12] - '0' == dv1 &&
                cnpj[13] - '0' == dv2;
     }
+
+    public static implicit operator string(Cnpj cnpj) => cnpj?.Numero!;
 
     protected override IEnumerable<object> GetEqualityComponents()
     {

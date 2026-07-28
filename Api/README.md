@@ -1,6 +1,6 @@
 # ClienteApi - Gestão de Clientes B2B (.NET 9 / 10)
 
-API RESTful para gestão de clientes de plataforma B2B desenvolvida com Clean Architecture, DDD, CQRS (MediatR) e SOLID.
+API RESTful para gestão de clientes de plataforma B2B desenvolvida com Clean Architecture, DDD e CQRS (MediatR).
 
 ## Sumário
 - [Arquitetura](#arquitetura)

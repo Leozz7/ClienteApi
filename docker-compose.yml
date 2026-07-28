@@ -1,0 +1,43 @@
+services:
+  seq:
+    container_name: seq_container
+    image: datalust/seq:latest
+    ports:
+      - "8082:80"
+      - "5341:5341"
+    environment:
+      - ACCEPT_EULA=Y
+      - SEQ_FIRSTRUN_NOAUTHENTICATION=true
+    volumes:
+      - seq_data:/data
+    restart: unless-stopped
+
+  cliente-api:
+    container_name: cliente_api_container
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Data Source=/app/data/cliente.db
+      - Serilog__WriteTo__1__Args__serverUrl=http://seq:5341
+    volumes:
+      - cliente_sqlite_data:/app/data
+    depends_on:
+      - seq
+    restart: unless-stopped
+    develop:
+      watch:
+        - action: rebuild
+          path: ./Api
+        - action: sync
+          path: ./Api/src/ClienteApi.Api/appsettings.json
+          target: /app/appsettings.json
+
+volumes:
+  cliente_sqlite_data:
+    driver: local
+  seq_data:
+    driver: local

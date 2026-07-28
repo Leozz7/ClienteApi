@@ -1,0 +1,59 @@
+@ClienteApi.Api_HostAddress = http://localhost:5207
+@clientId = 00000000-0000-0000-0000-000000000000
+
+### 0. Health Check (HTTP 200 Healthy)
+GET {{ClienteApi.Api_HostAddress}}/health
+
+### 1. Criar Cliente (Sucesso - HTTP 201)
+POST {{ClienteApi.Api_HostAddress}}/clientes
+Content-Type: application/json
+
+{
+  "nomeFantasia": "Empresa Exemplo Ltda",
+  "cnpj": "11.222.333/0001-81"
+}
+
+### 2. Criar Cliente (Erro de Validação CNPJ Inválido - HTTP 400 Problem Details)
+POST {{ClienteApi.Api_HostAddress}}/clientes
+Content-Type: application/json
+
+{
+  "nomeFantasia": "Empresa Invalida Ltda",
+  "cnpj": "11.111.111/1111-11"
+}
+
+### 3. Criar Cliente (Erro de CNPJ Duplicado - HTTP 409 Conflict Problem Details)
+POST {{ClienteApi.Api_HostAddress}}/clientes
+Content-Type: application/json
+
+{
+  "nomeFantasia": "Empresa Duplicada Ltda",
+  "cnpj": "11.222.333/0001-81"
+}
+
+### 4. Obter Cliente por ID (HTTP 200)
+GET {{ClienteApi.Api_HostAddress}}/clientes/{{clientId}}
+Accept: application/json
+
+### 5. Obter Cliente por ID Inexistente (HTTP 404 Problem Details)
+GET {{ClienteApi.Api_HostAddress}}/clientes/00000000-0000-0000-0000-000000000001
+Accept: application/json
+
+### 6. Listar Clientes (Paginado - HTTP 200)
+GET {{ClienteApi.Api_HostAddress}}/clientes?pageNumber=1&pageSize=10
+Accept: application/json
+
+### 7. Listar Clientes com Filtros (Nome Fantasia / CNPJ - HTTP 200)
+GET {{ClienteApi.Api_HostAddress}}/clientes?nomeFantasia=Exemplo&cnpj=11222333000181&pageNumber=1&pageSize=10
+Accept: application/json
+
+### 8. Atualizar Apenas Nome Fantasia (HTTP 204)
+PUT {{ClienteApi.Api_HostAddress}}/clientes/{{clientId}}
+Content-Type: application/json
+
+{
+  "nomeFantasia": "Empresa Exemplo Atualizada S.A."
+}
+
+### 9. Exclusão Lógica - Soft Delete (HTTP 204)
+DELETE {{ClienteApi.Api_HostAddress}}/clientes/{{clientId}}
